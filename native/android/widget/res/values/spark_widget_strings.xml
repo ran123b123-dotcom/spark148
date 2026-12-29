@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="spark_widget_label">148 · ניצוץ יומי</string>
+    <string name="spark_widget_desc">ניצוץ אחד מרבי נחמן כל יום, והיעדים שלך</string>
+    <style name="SparkGoalRow">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">30dp</item>
+        <item name="android:gravity">center_vertical|start</item>
+        <item name="android:textColor">#F3E6C8</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:visibility">gone</item>
+    </style>
+</resources>

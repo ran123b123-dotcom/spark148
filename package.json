@@ -1,11 +1,11 @@
 {
   "name": "spark148",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "private": true,
   "description": "148 · ניצוץ יומי — iOS and Android (Capacitor)",
   "scripts": {
     "native:android": "npx cap add android || true; npx capacitor-assets generate --android; npx cap sync android; python3 native/setup-native.py android",
-    "native:ios": "npx cap add ios || true; npx capacitor-assets generate --ios; npx cap sync ios; python3 native/setup-native.py ios"
+    "native:ios": "npx cap add ios || true; npx capacitor-assets generate --ios; npx cap sync ios; python3 native/setup-native.py ios; ruby native/ios/setup-ios-widget.rb"
   },
   "dependencies": {
     "@capacitor-community/in-app-review": "^9.0.0",

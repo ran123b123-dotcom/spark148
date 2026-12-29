@@ -1,0 +1,106 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 148 widget (1.6): the 1.5 spark face, plus a goals face. Same colors as 1.5. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/spark_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="14dp"
+    android:layoutDirection="rtl"
+    android:background="@drawable/spark_widget_bg">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+        <ImageView
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:src="@mipmap/ic_launcher"
+            android:contentDescription="148" />
+        <TextView
+            android:id="@+id/spark_label"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:text="@string/spark_widget_label"
+            android:textColor="#E0C27D"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:maxLines="1"
+            android:ellipsize="end" />
+        <TextView
+            android:id="@+id/spark_toggle"
+            android:layout_width="wrap_content"
+            android:layout_height="32dp"
+            android:minWidth="44dp"
+            android:gravity="center"
+            android:paddingStart="10dp"
+            android:paddingEnd="10dp"
+            android:background="@drawable/spark_widget_chip"
+            android:textColor="#E8D5B7"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/spark_face"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:gravity="center">
+        <TextView
+            android:id="@+id/spark_text"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="6dp"
+            android:gravity="center"
+            android:textDirection="rtl"
+            android:text="אחר לב נשבר, בא שמחה."
+            android:textColor="#F3E6C8"
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="12sp"
+            android:autoSizeMaxTextSize="24sp" />
+        <TextView
+            android:id="@+id/spark_author"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:textDirection="rtl"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:text="רבי נחמן מברסלב · שיחות הר״ן, סימן 45"
+            android:textColor="#C9B48A"
+            android:textSize="11sp" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/goals_face"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="6dp"
+        android:orientation="vertical"
+        android:visibility="gone">
+        <TextView android:id="@+id/goal0" style="@style/SparkGoalRow" />
+        <TextView android:id="@+id/goal1" style="@style/SparkGoalRow" />
+        <TextView android:id="@+id/goal2" style="@style/SparkGoalRow" />
+        <TextView android:id="@+id/goal3" style="@style/SparkGoalRow" />
+        <TextView android:id="@+id/goal4" style="@style/SparkGoalRow" />
+        <TextView
+            android:id="@+id/goals_empty"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#C9B48A"
+            android:textSize="13sp"
+            android:visibility="gone" />
+    </LinearLayout>
+</LinearLayout>

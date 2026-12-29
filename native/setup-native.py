@@ -46,6 +46,32 @@ def android():
     java = os.path.join(app, "java", "com", "ran", "spark148")
     os.makedirs(java, exist_ok=True)
     shutil.copy(os.path.join(HERE, "android", "SparkWidget.java"), os.path.join(java, "SparkWidget.java"))
+    # 1.6: the same widget grows a goals face (native/android/widget overrides the 1.5 files)
+    w = os.path.join(HERE, "android", "widget")
+    if os.path.isdir(w):
+        for sub in os.listdir(os.path.join(w, "res")):
+            for f in os.listdir(os.path.join(w, "res", sub)):
+                os.makedirs(os.path.join(res, sub), exist_ok=True)
+                shutil.copy(os.path.join(w, "res", sub, f), os.path.join(res, sub, f))
+        for f in os.listdir(os.path.join(w, "java")):
+            shutil.copy(os.path.join(w, "java", f), os.path.join(java, f))
+        ma = os.path.join(java, "MainActivity.java")
+        a = open(ma, encoding="utf-8").read()
+        if "Spark148WidgetPlugin" not in a:
+            if "onCreate" in a:
+                a = a.replace("super.onCreate(savedInstanceState);",
+                              "registerPlugin(Spark148WidgetPlugin.class);\n        super.onCreate(savedInstanceState);", 1)
+            else:
+                a = a.replace("public class MainActivity extends BridgeActivity {}",
+                              """public class MainActivity extends BridgeActivity {
+    @Override
+    public void onCreate(android.os.Bundle savedInstanceState) {
+        registerPlugin(Spark148WidgetPlugin.class);
+        super.onCreate(savedInstanceState);
+    }
+}""")
+            open(ma, "w", encoding="utf-8").write(a)
+        print("Android: goals widget + Spark148Widget plugin")
     # manifest: Play Billing permission + widget receiver
     mf = os.path.join(app, "AndroidManifest.xml")
     m = open(mf, encoding="utf-8").read()

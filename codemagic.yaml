@@ -1,4 +1,4 @@
-# 148 · ניצוץ יומי. Test builds only: nothing is published to a store from here.
+# 148 · ניצוץ יומי 1.6 (widget + goals). Test builds only: nothing is submitted to a store from here.
 workflows:
   android-release:
     name: Android (aab, test)
@@ -10,7 +10,7 @@ workflows:
       android_signing:
         - spark148_keystore
       vars:
-        APP_VERSION: "1.5"
+        APP_VERSION: "1.6"
     scripts:
       - name: Install dependencies
         script: npm install --no-audit --no-fund
@@ -30,3 +30,48 @@ workflows:
           mkdir -p build && cp "$AAB" build/spark148-release.aab
     artifacts:
       - build/*.aab
+
+  ios-testflight:
+    name: iOS (TestFlight upload only, no review)
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: Codemagic
+    environment:
+      ios_signing:
+        provisioning_profiles:
+          - spark148_appstore_groups
+          - spark148_widget_appstore
+        certificates:
+          - besora_distribution
+      xcode: 26.6
+      node: 24
+      vars:
+        APP_STORE_APPLE_ID: "6828088784"
+        APP_VERSION: "1.6"
+    scripts:
+      - name: Install dependencies
+        script: npm install --no-audit --no-fund
+      - name: Build number
+        script: |
+          LATEST=$(app-store-connect get-latest-testflight-build-number "$APP_STORE_APPLE_ID" || echo 0)
+          echo "BUILD_NUMBER=$((LATEST + 1))" >> $CM_ENV
+      - name: Native project, icons, widget
+        script: npm run native:ios
+      - name: Signing (app + widget)
+        script: xcode-project use-profiles
+      - name: Build ipa
+        script: |
+          xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App || {
+            echo "---- xcodebuild errors ----"
+            grep -h -E "error:|: error|Code Signing Error|requires a provisioning" /tmp/xcodebuild_logs/*.log | sort -u | head -80
+            exit 1
+          }
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
+        submit_to_app_store: false

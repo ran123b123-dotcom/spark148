@@ -6,3 +6,9 @@ The 1.5 home-screen widget (`native/android/`, receiver `.SparkWidget`, provider
 `spark_quotes.json` is the bundle's own file, unchanged.
 
 The design is frozen (black and gold). Quotes are verbatim, with source. Nothing goes to a store before Ran sees and approves it.
+
+## Branch `feature/widget-goals` (1.6)
+- `www/goals.js` ("My goals", up to 5, check marks reset daily, stored only on the phone) loaded with one line before `</body>`.
+- Android: the 1.5 widget (`.SparkWidget`, `spark_widget_info`) gets a goals face and a ⇄ button; `native/android/widget/` overrides the 1.5 files. The quote still comes from `spark_quotes.json`, verbatim.
+- iOS: WidgetKit extension `com.ran.spark148.widget` (iOS 17+), App Group `group.com.ran.spark148`, added by `native/ios/setup-ios-widget.rb`.
+- Purchases are untouched (same `www` code, `cordova-plugin-purchase` pinned to 13.20.0 as in 1.5).
