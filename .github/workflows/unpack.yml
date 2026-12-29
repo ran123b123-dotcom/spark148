@@ -1,0 +1,18 @@
+name: unpack import.zip
+on:
+  push:
+    paths: ["import.zip"]
+permissions:
+  contents: write
+jobs:
+  unpack:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Unzip and commit
+        run: |
+          unzip -o import.zip
+          git rm -q import.zip .github/workflows/unpack.yml
+          git add -A
+          git -c user.name="github-actions" -c user.email="github-actions@users.noreply.github.com" commit -m "1.6: goals + widget (Android same receiver, iOS WidgetKit)"
+          git push
