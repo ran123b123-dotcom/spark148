@@ -5,7 +5,7 @@ workflows:
     instance_type: mac_mini_m2
     max_build_duration: 45
     environment:
-      node: 24
+      node: 22
       java: 21
       android_signing:
         - spark148_keystore
