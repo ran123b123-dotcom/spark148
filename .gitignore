@@ -1,0 +1,9 @@
+node_modules/
+/ios/
+/android/
+*.ipa
+*.aab
+*.jks
+*.keystore
+.DS_Store
+.env

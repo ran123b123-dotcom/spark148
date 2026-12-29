@@ -1,0 +1,8 @@
+{
+	"appId": "com.ran.spark148",
+	"appName": "148 ניצוץ יומי",
+	"webDir": "www",
+	"ios": {
+		"contentInset": "never"
+	}
+}

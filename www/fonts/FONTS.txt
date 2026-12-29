@@ -1,0 +1,4 @@
+Download from fonts.google.com (both are free, OFL license), convert to .woff2 if needed:
+  Frank Ruhl Libre (variable) -> fonts/FrankRuhlLibre.woff2
+  Heebo (variable)            -> fonts/Heebo.woff2
+Then re-upload the site. No code change needed.

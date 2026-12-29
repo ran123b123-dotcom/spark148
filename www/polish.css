@@ -1,0 +1,150 @@
+/* 148 · polish.css — שכבת עיצוב לגרסה 1.1
+   נטען אחרון, אחרי over.css ו-apple2.css. לא משנה צבעים: שחור וזהב בלבד.
+   כל סעיף מסומן בסיבה שלו. להסרה מלאה: למחוק את שתי השורות של polish ב-index.html. */
+
+#cApp{--sb:env(safe-area-inset-bottom);--hair:rgba(232,213,183,.08);--muted:rgba(232,213,183,.58);--grp:linear-gradient(180deg,#1a1610,#15120d);background:#0b0907}
+
+/* ── 1. יציבות: פאנלים סגורים לא נגישים ולא גוללים את האפליקציה ──
+   סיבה: #cApp מכיל פאנלים שחונים מתחת למסך. גלילה אוטומטית (פוקוס, קורא מסך) הקפיצה את כל הממשק. */
+#cApp{overflow:hidden}
+@supports (overflow:clip){#cApp{overflow:clip}}
+#cApp .panel{visibility:hidden;transition:transform .38s cubic-bezier(.2,.8,.2,1),visibility 0s linear .38s;background:radial-gradient(120% 50% at 75% -8%,rgba(224,194,125,.09),rgba(224,194,125,0) 60%),#0b0907;backdrop-filter:none}
+#cApp .panel.open{visibility:visible;transition:transform .42s cubic-bezier(.32,.72,0,1),visibility 0s}
+/* הפאנל הוא flex בעמודה עם גלילה: ילדים לא מתכווצים, אחרת קבוצות נחתכות */
+#cApp .panel>*{flex-shrink:0}
+
+/* ── 2. סרגל ניווט צף מזכוכית ──
+   סיבה: הסרגל הישן נבלע ברקע; דוק צף נותן היררכיה ברורה ומצב פעיל בולט. */
+#cApp .nav{left:12px;right:12px;bottom:calc(12px + var(--sb));height:64px;padding:6px;gap:4px;justify-content:stretch;border-radius:32px;background:rgba(22,18,13,.62);-webkit-backdrop-filter:blur(24px) saturate(160%);backdrop-filter:blur(24px) saturate(160%);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 0 0 1px var(--hair),0 18px 40px rgba(0,0,0,.6)}
+#cApp .nav button{flex:1;min-width:0;min-height:52px;padding:0;gap:2px;justify-content:center;border-radius:26px;font-size:11px;font-weight:500;color:var(--muted);transition:background .25s,color .25s}
+#cApp .nav button svg{width:22px;height:22px}
+#cApp .nav button[aria-current=true]{background:rgba(224,194,125,.14);color:var(--gold);font-weight:600}
+#cApp .nav button[aria-current=true] svg{color:var(--gold)}
+
+/* ── 3. מסך הבית: כפתור ראשי אחד, השאר שקט ── */
+#cApp .stage{bottom:calc(318px + var(--sb))}
+#cApp .dedl{bottom:calc(282px + var(--sb))}
+#cApp .act,body.nopay:not(.pvon) #cApp .act{bottom:calc(132px + var(--sb))}
+#cApp .share{background:linear-gradient(180deg,#ecd394,#e0c27d 55%,#cfae65);color:#1a1208;font-weight:600;letter-spacing:-.01em;box-shadow:inset 0 1px 0 rgba(255,255,255,.45),0 10px 30px rgba(224,194,125,.22)}
+#cApp .ib{border:0;background:rgba(30,25,18,.55);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px var(--hair)}
+#cApp .ib svg{width:20px;height:20px}
+#cApp .ib[aria-pressed=true]{background:rgba(224,194,125,.16);color:var(--gold)}
+#cApp #cFav[aria-pressed=true] svg{fill:currentColor}
+/* "הקדש ניצוץ": קישור שקט עם נר, לא כפתור שני שמתחרה ב"שתף" */
+#cApp .supp.ded{left:0;right:0;bottom:calc(80px + var(--sb));width:max-content;max-width:calc(100% - 44px);margin:0 auto;height:44px;padding:0 14px;border:0;background:none;color:var(--muted);font-size:14px;font-weight:500}
+#cApp .supp.ded svg{width:15px;height:15px;color:var(--gold)}
+/* רצף: מידע, לא כפתור */
+#cApp .streak{background:none;padding:0;min-height:0;font-size:13px;font-weight:500;color:rgba(232,213,183,.72)}
+#cApp .streak svg{width:13px;height:13px;color:var(--gold)}
+
+/* ── 4. מצב רוח: מתג מקטעים אחד ──
+   סיבה: ארבעה כפתורים של 30px נראו כמו תגיות; מתג אחד בגובה 44px ברור יותר ונוח למגע. */
+#cApp .cmood{left:22px;right:22px;bottom:calc(204px + var(--sb));height:44px;min-height:44px;padding:3px;gap:2px;border-radius:999px;background:rgba(232,213,183,.06);box-shadow:inset 0 0 0 1px var(--hair)}
+#cApp .cmood span{position:absolute;left:0;right:0;bottom:calc(100% + 8px);max-width:none;margin:0;text-align:center;font-size:13px;line-height:1.2;color:var(--muted)}
+#cApp .cmood button{flex:1;min-width:0;height:38px;padding:0 4px;border:0;border-radius:999px;background:transparent;color:rgba(232,213,183,.74);font-size:14px;font-weight:500}
+#cApp .cmood button:hover,#cApp .cmood button:focus-visible{background:rgba(232,213,183,.06)}
+#cApp .cmood button.on{background:linear-gradient(180deg,#3a3122,#2b241a);color:var(--gold);font-weight:600;box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 2px 8px rgba(0,0,0,.4)}
+
+/* מסכים נמוכים (iPhone SE ודומיו): חוט קצר יותר כדי שהציטוט יקבל מקום */
+@media (max-height:760px){
+  #cApp .thread{height:9vh}
+  #cApp .dot{top:calc(84px + 9vh)}
+  #cApp .stage{top:calc(84px + 9vh + 18px)}
+  #cApp .cnt{top:calc(84px + 9vh + 10px)}
+  #cApp .cmood span{display:none}
+  #cApp .dedl{bottom:calc(250px + var(--sb))}
+  #cApp .stage{bottom:calc(290px + var(--sb))}
+}
+
+/* ── 5. כותרות פאנלים בסגנון iOS ── */
+#cApp .panel h2{font-family:-apple-system,BlinkMacSystemFont,var(--sans);font-weight:700;font-size:34px;letter-spacing:-.02em}
+#cApp .panel .sub{font-size:15px;color:var(--muted);margin:4px 0 22px}
+
+/* ── 6. רשימות מקובצות (תזכורת, סידור, עוד) ── */
+#cApp .grp{border-radius:18px;background:var(--grp);box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 0 0 1px rgba(232,213,183,.06);overflow:hidden;margin-bottom:22px}
+#cApp .grp-h{font-size:13px;color:var(--muted);margin:0 16px 8px}
+#cApp .ic{flex:none;width:30px;height:30px;border-radius:8px;background:#2a2318;color:var(--gold);display:flex;align-items:center;justify-content:center}
+#cApp .ic svg{width:16px;height:16px}
+
+#cApp .grp .crow{min-height:56px;padding:10px 16px;gap:12px;border:0;border-bottom:1px solid var(--hair)}
+#cApp .grp .crow:last-child,#cApp .grp .crow:last-of-type{border-bottom:0}
+#cApp .grp .crow>:not(.sw):not(.ic){flex:1;min-width:0}
+#cApp .panel .grp .crow b{font-size:16px;font-weight:500}
+#cApp .grp .crow .note{margin:2px 0 0;font-size:12.5px;color:var(--muted)}
+#cApp .grp .crow.dis{opacity:.45}
+#cApp .grp .cdopts{padding:4px 16px 14px 16px;border-bottom:1px solid var(--hair)}
+#cApp .grp .gbtn{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:0 16px;margin:0;color:var(--ink);font-size:16px;font-weight:500;text-decoration:none;text-align:start}
+#cApp .grp .gbtn .lbl{flex:1}
+#cApp .chev{color:rgba(232,213,183,.4);font-size:20px;line-height:1}
+
+/* מתגים בסגנון iOS, עם אזור מגע של 44px */
+#cApp .sw,#cApp .grp .sw{width:51px;height:31px;border-radius:999px;background:rgba(232,213,183,.16);position:relative}
+#cApp .sw::before{content:"";position:absolute;inset:-7px -4px}
+#cApp .sw i,#cApp .grp .sw i{top:2px;left:2px;width:27px;height:27px;background:#fbf6ec;box-shadow:0 2px 6px rgba(0,0,0,.35);transition:left .25s cubic-bezier(.23,1,.32,1)}
+#cApp .sw[aria-checked=true]{background:linear-gradient(180deg,#ecd394,#d6b56d)}
+#cApp .sw[aria-checked=true] i{left:22px;background:#fbf6ec}
+
+/* ── 7. תזכורת: שעה גדולה כמו באפליקציית השעון, לחיצה פותחת בורר ── */
+#cApp #p-rem .twrap{position:relative}
+#cApp #p-rem .tbig{font-family:-apple-system,"SF Pro Display",Heebo,var(--sans);font-weight:200;font-size:88px;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin:6px 0 2px}
+#cApp #p-rem .tbig.off{color:rgba(232,213,183,.42)}
+#cApp #p-rem .tpick{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;border:0;margin:0;font-size:16px}
+#cApp #p-rem .thint{display:block;text-align:center;font-size:13px;font-weight:500;color:var(--gold);margin-bottom:12px}
+#cApp #p-rem .stepper{gap:10px;margin-bottom:26px}
+#cApp #p-rem .stepper button{min-width:0;height:44px;padding:0 18px;border:0;border-radius:999px;background:rgba(30,25,18,.55);box-shadow:inset 0 1px 0 rgba(255,255,255,.08),0 0 0 1px var(--hair);font-size:15px}
+#cApp #p-rem #cTest{display:block;margin:0 auto;min-height:44px;padding:0 16px;border:0;background:none;color:var(--gold);font-size:15px;font-weight:500;text-decoration:none}
+#cApp #p-rem #cShopLine{display:none}
+
+/* ── 8. סידור: כרטיס "היום" במקום איור הספר ── */
+#cApp #cBook{display:none}
+#cApp .today{border-radius:22px;padding:18px 20px 20px;margin-bottom:24px;background:radial-gradient(120% 120% at 100% 0%,rgba(224,194,125,.14),rgba(224,194,125,0) 60%),linear-gradient(180deg,#1a1610,#13100c);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 0 0 1px rgba(224,194,125,.16)}
+#cApp .today .th{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+#cApp .today .th b{font-size:12px;font-weight:600;letter-spacing:.08em;color:rgba(224,194,125,.9)}
+#cApp .today .th span{font-size:13px;color:var(--muted)}
+#cApp .today .rings{display:flex;gap:12px}
+#cApp .today .rings>button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:2px 0}
+#cApp .today .rings>i{width:1px;background:var(--hair)}
+#cApp .ring{position:relative;flex:none;width:60px;height:60px;display:flex;align-items:center;justify-content:center}
+#cApp .ring svg{position:absolute;inset:0;transform:rotate(-90deg)}
+#cApp .ring em{font-style:normal;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;direction:ltr}
+#cApp .today .rl b{display:block;font-size:16px;font-weight:600}
+#cApp .today .rl small{display:block;font-size:13px;color:var(--muted)}
+
+#cApp .grp .lrow{min-height:60px;padding:10px 16px;margin:0;border:0;border-bottom:1px solid var(--hair);border-radius:0;background:none;gap:12px}
+#cApp .grp .lrow:last-child,#cApp .grp .lrow:last-of-type{border-bottom:0}
+#cApp .grp .lrow h3{font-family:-apple-system,BlinkMacSystemFont,var(--sans);font-size:16px;font-weight:600;color:var(--ink)}
+#cApp .grp .lrow p{font-size:13px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#cApp .grp .lrow .ic{width:34px;height:34px;border-radius:9px;background:#2a2318}
+#cApp .grp .lrow .ic svg{width:18px;height:18px}
+#cApp .grp .lrow .ch{color:rgba(232,213,183,.4);font-size:20px}
+#cApp .grp .lrow .bar{height:3px;margin-top:8px;background:rgba(232,213,183,.10)}
+#cApp .grp .lrow .bar i{background:var(--gold)}
+#cApp .lrow:active{background:rgba(232,213,183,.05)}
+
+/* ── 9. עוד: כרטיס התמיכה בסוף, מכובד אבל לא ראשון ── */
+#cApp #p-more .grp .lrow{min-height:52px}
+#cApp #p-more .grp .lrow .ic{width:30px;height:30px;border-radius:8px}
+#cApp #p-more .grp .lrow .ic svg{width:16px;height:16px}
+#cApp #pvCard{display:block;margin:0 0 18px;padding:18px;border:0;border-radius:18px;background:radial-gradient(120% 140% at 100% 0%,rgba(224,194,125,.12),rgba(224,194,125,0) 60%),#120f0b;box-shadow:inset 0 1px 0 rgba(255,255,255,.05),0 0 0 1px rgba(224,194,125,.22)}
+#cApp #pvCard b{font-size:18px}
+#cApp #pvCard span{margin:4px 0 0;font-size:13px;line-height:1.5;color:rgba(232,213,183,.6)}
+#cApp #pvCard i{width:max-content;margin:14px 0 0;padding:0 18px;min-height:44px;display:flex;align-items:center;border-radius:999px;background:rgba(224,194,125,.14);color:var(--gold);font-size:14px;font-weight:600;box-shadow:none}
+#cApp #cVer{text-align:center;font-size:12px;color:var(--muted)}
+
+/* ── 10. תיקון: באנגלית ובצרפתית הציטוט העברי הוצג בסדר מילים הפוך ──
+   כל מילה היא span נפרד, ובכיוון LTR הן נערמו משמאל לימין. הציטוט תמיד בעברית. */
+#cApp .q{direction:rtl;unicode-bidi:isolate}
+
+/* ── 11. נגישות ותנועה ── */
+@media (prefers-reduced-motion:reduce){
+  #cApp .panel,#cApp .panel.open{transition:visibility 0s}
+  #cApp .nav button,#cApp .sw i{transition:none}
+}
+@media (prefers-reduced-transparency:reduce){
+  #cApp .nav{background:#16120d;-webkit-backdrop-filter:none;backdrop-filter:none}
+  #cApp .ib,#cApp #p-rem .stepper button{background:#1c1813;-webkit-backdrop-filter:none;backdrop-filter:none}
+}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  #cApp .nav{background:#16120d}
+  #cApp .ib,#cApp #p-rem .stepper button{background:#1c1813}
+}

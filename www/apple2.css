@@ -1,0 +1,29 @@
+/* apple-grade pass (demo copy). Palette untouched. */
+.mood-b{min-height:44px;transition:background .18s,transform .16s cubic-bezier(.23,1,.32,1)}
+#favOpen,#wearName,#wearSite,#dToWall,#donateBtn2,#candleBtn,#siteChip{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+#sw{position:relative}#sw::before{content:"";position:absolute;inset:-9px -4px}
+.counter,.mood-q,.fine,small,#remStatus,#tfTehSub{font-size:13px!important}
+/* press */
+button,a.tile,.tfrow,.tile{transition:transform .16s cubic-bezier(.23,1,.32,1),background .18s}
+button:active,.tfrow:active,.tile:active{transform:scale(.97)}
+/* type */
+.quote{text-wrap:balance;letter-spacing:-.012em}
+/* depth: surfaces get a top hairline and soft layered shadow */
+.card,.tile,.tfrow{box-shadow:inset 0 1px 0 rgba(255,255,255,.055),0 1px 2px rgba(0,0,0,.4),0 10px 28px rgba(0,0,0,.32)}
+.tile{border-radius:18px}.tfrow{min-height:60px;border-radius:18px}
+/* glass on floating chrome only */
+.tfdock{background:rgba(12,10,7,.62);-webkit-backdrop-filter:blur(24px) saturate(1.5);backdrop-filter:blur(24px) saturate(1.5);border-top:1px solid rgba(232,213,183,.14);border-radius:26px 26px 0 0;padding-top:16px}
+.sheet{background:linear-gradient(180deg,rgba(44,35,20,.82),rgba(14,11,6,.9))!important;-webkit-backdrop-filter:blur(28px) saturate(1.4);backdrop-filter:blur(28px) saturate(1.4);border-top:1px solid rgba(224,194,125,.35);animation:sheetUp .5s cubic-bezier(.32,.72,0,1) both!important}
+@keyframes sheetUp{from{transform:translateY(60px) scale(.985);opacity:0}to{transform:none;opacity:1}}
+.bg{backdrop-filter:blur(8px)!important}
+@supports not (backdrop-filter:blur(1px)){.tfdock{background:#0c0a07}.sheet{background:#17120a!important}}
+/* flagship moment: today's spark arrives */
+.quote.enter{animation:sparkIn .7s cubic-bezier(.23,1,.32,1) both}
+@keyframes sparkIn{from{opacity:0;transform:translateY(14px) scale(.985);filter:blur(6px)}to{opacity:1;transform:none;filter:blur(0)}}
+@media (prefers-reduced-motion:reduce){button,.tile,.tfrow{transition:none}button:active,.tfrow:active,.tile:active{transform:none}.quote.enter{animation:none}.sheet{animation:none!important}}
+@media (prefers-reduced-transparency:reduce){.tfdock{background:#0c0a07;backdrop-filter:none}.sheet{background:#17120a!important;backdrop-filter:none}}
+
+/* mood chips: label on its own line, four chips in one row */
+.mood{gap:8px 8px}
+.mood-q{flex:0 0 100%;text-align:center;margin:0 0 2px}
+.mood-b{flex:1 1 0;min-width:0;padding-inline:8px;height:44px}
